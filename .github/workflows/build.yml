@@ -40,7 +40,7 @@ jobs:
           cmake -S wifiUart -B build_picow -DPICO_BOARD=pico_w
           cmake --build build_picow -j$(nproc)
           mkdir -p release
-          cp build_picow/pico_uart_bridge.uf2 release/pico_uart_bridge-pico_w.uf2
+          cp build_picow/uartbridge.uf2 release/uartbridge-pico_w.uf2
 
       - name: Build for Raspberry Pi Pico 2 W (RP2350)
         env:
@@ -49,7 +49,7 @@ jobs:
           cmake -S wifiUart -B build_pico2w -DPICO_BOARD=pico2_w
           cmake --build build_pico2w -j$(nproc)
           mkdir -p release
-          cp build_pico2w/pico_uart_bridge.uf2 release/pico_uart_bridge-pico2_w.uf2
+          cp build_pico2w/uartbridge.uf2 release/uartbridge-pico2_w.uf2
 
       - name: Upload .uf2 binaries as artifacts
         uses: actions/upload-artifact@v4
