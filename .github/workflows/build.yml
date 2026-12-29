@@ -1,0 +1,52 @@
+name: Build Pico W & Pico 2 W Firmware
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM toolchain & build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential python3 git
+
+      - name: Clone Pico SDK (v2.1.1)
+        run: |
+          git clone --branch 2.1.1 --depth 1 https://github.com $GITHUB_WORKSPACE/pico-sdk
+          cd $GITHUB_WORKSPACE/pico-sdk
+          git submodule update --init --depth 1
+
+      - name: Build for Raspberry Pi Pico W (RP2040)
+        env:
+          PICO_SDK_PATH: ${{ github.workspace }}/pico-sdk
+        run: |
+          cmake -B build_picow -DPICO_BOARD=pico_w
+          cmake --build build_picow -j$(nproc)
+          mkdir -p release
+          cp build_picow/pico_uart_bridge.uf2 release/pico_uart_bridge-pico_w.uf2
+
+      - name: Build for Raspberry Pi Pico 2 W (RP2350)
+        env:
+          PICO_SDK_PATH: ${{ github.workspace }}/pico-sdk
+        run: |
+          cmake -B build_pico2w -DPICO_BOARD=pico2_w
+          cmake --build build_pico2w -j$(nproc)
+          mkdir -p release
+          cp build_pico2w/pico_uart_bridge.uf2 release/pico_uart_bridge-pico2_w.uf2
+
+      - name: Upload .uf2 binaries as artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: pico-uart-bridge-uf2
+          path: release/*.uf2
+
