@@ -1,4 +1,4 @@
-# wifiUart – Dual UART-to-TCP Bridge for Raspberry Pi PicW & Pico 2W
+# wifiUart – Dual UART-to-TCP Bridge for Raspberry Pi PicoW & Pico 2W
 
 [English](#english) | [Deutsch](#deutsch)
 
