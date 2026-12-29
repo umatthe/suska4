@@ -20,11 +20,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake gcc-arm-none-eabi libnewlib-arm-none-eabi build-essential python3 git
 
-      - name: Clone Pico SDK (v2.1.1)
-        run: |
-          git clone --branch 2.1.1 --depth 1 https://github.com $GITHUB_WORKSPACE/pico-sdk
-          cd $GITHUB_WORKSPACE/pico-sdk
-          git submodule update --init --depth 1
+      - name: Checkout Pico SDK (v2.1.1)
+        uses: actions/checkout@v4
+        with:
+          repository: raspberrypi/pico-sdk
+          ref: 2.1.1
+          submodules: recursive
+          path: pico-sdk
+
 
       - name: Build for Raspberry Pi Pico W (RP2040)
         env:
