@@ -3,8 +3,13 @@ name: Build Pico W & Pico 2 W Firmware
 on:
   push:
     branches: [ main, master ]
+    paths:
+      - 'wifiUart/**'
+      - '.github/workflows/build.yml'
   pull_request:
     branches: [ main, master ]
+    paths:
+      - 'wifiUart/**'
   workflow_dispatch:
 
 jobs:
@@ -28,12 +33,11 @@ jobs:
           submodules: recursive
           path: pico-sdk
 
-
       - name: Build for Raspberry Pi Pico W (RP2040)
         env:
           PICO_SDK_PATH: ${{ github.workspace }}/pico-sdk
         run: |
-          cmake -B build_picow -DPICO_BOARD=pico_w
+          cmake -S wifiUart -B build_picow -DPICO_BOARD=pico_w
           cmake --build build_picow -j$(nproc)
           mkdir -p release
           cp build_picow/pico_uart_bridge.uf2 release/pico_uart_bridge-pico_w.uf2
@@ -42,7 +46,7 @@ jobs:
         env:
           PICO_SDK_PATH: ${{ github.workspace }}/pico-sdk
         run: |
-          cmake -B build_pico2w -DPICO_BOARD=pico2_w
+          cmake -S wifiUart -B build_pico2w -DPICO_BOARD=pico2_w
           cmake --build build_pico2w -j$(nproc)
           mkdir -p release
           cp build_pico2w/pico_uart_bridge.uf2 release/pico_uart_bridge-pico2_w.uf2
