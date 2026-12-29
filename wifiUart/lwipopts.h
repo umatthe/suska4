@@ -34,5 +34,8 @@
 #define DHCP_DOES_ARP_CHECK         0
 #define LWIP_DHCP_DOES_ACD_CHECK    0
 
+#define TCP_MSS                     1460
+#define TCP_WND                     2048
+
 #endif
 
