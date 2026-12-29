@@ -1,4 +1,4 @@
-# wifiUart – Dual UART-to-TCP Bridge for Raspberry Pi Pico W & Pico 2 W
+# wifiUart – Dual UART-to-TCP Bridge for Raspberry Pi PicW & Pico 2W
 
 [English](#english) | [Deutsch](#deutsch)
 
@@ -14,7 +14,7 @@
 * **TCP Server Mode:** Automatically obtains an IP address via DHCP and listens for incoming TCP connections
 * **Serial Parameters:** `38400 baud`, `8 data bits`, `no parity`, `1 stop bit` (`38400 8N1`)
 * **No Buffer Backlog When Idle:** Incoming UART data is discarded while no TCP client is connected
-* **Flexible Wi-Fi Configuration:** Wi-Fi credentials are stored separately from the firmware in flash memory (compatible with [PicoWifi](https://github.com))
+* **Flexible Wi-Fi Configuration:** Wi-Fi credentials are stored separately from the firmware in flash memory (compatible with [PicoWifi](https://github.com/czietz/picowifi))
 
 ### Hardware & Pinout
 
@@ -30,7 +30,7 @@
 #### 1. Generate Wi-Fi Credentials (`wificred.uf2`)
 Wi-Fi credentials are not hardcoded into the firmware. Instead, they are flashed once as a separate `.uf2` file.
 
-1. Run the `wificred-store.py` helper script (from the [PicoWifi project](https://github.com)) on your PC:
+1. Run the `wificred-store.py` helper script (from the [PicoWifi project](https://github.com/czietz/picowifi)) on your PC:
    ```bash
    python3 wificred-store.py
    ```
@@ -88,7 +88,7 @@ Any bytes sent over TCP are immediately transmitted on the corresponding UART TX
 * **TCP-Server-Modus:** Der Pico bezieht seine IP-Adresse automatisch per DHCP und wartet auf eingehende TCP-Verbindungen
 * **Serielle Parameter:** `38400 Baud`, `8 Datenbits`, `keine Parität`, `1 Stoppbit` (`38400 8N1`)
 * **Kein Puffer-Stau im Leerlauf:** Solange kein TCP-Client verbunden ist, werden eingehende UART-Daten verworfen
-* **Flexible WLAN-Konfiguration:** WLAN-Zugangsdaten werden getrennt von der Firmware im Flash gespeichert (kompatibel zu [PicoWifi](https://github.com))
+* **Flexible WLAN-Konfiguration:** WLAN-Zugangsdaten werden getrennt von der Firmware im Flash gespeichert (kompatibel zu [PicoWifi](https://github.com/czietz/picowifi))
 
 ### Hardware & Pinbelegung
 
@@ -104,7 +104,7 @@ Any bytes sent over TCP are immediately transmitted on the corresponding UART TX
 #### 1. WLAN-Zugangsdaten erzeugen (`wificred.uf2`)
 Die WLAN-Zugangsdaten sind nicht fest in der Firmware hinterlegt, sondern werden einmalig als separate `.uf2`-Datei auf den Pico kopiert.
 
-1. Führe auf dem PC das Hilfsskript `wificred-store.py` (aus dem [PicoWifi-Projekt](https://github.com)) aus:
+1. Führe auf dem PC das Hilfsskript `wificred-store.py` (aus dem [PicoWifi-Projekt](https://github.com/czietz/picowifi)) aus:
    ```bash
    python3 wificred-store.py
    ```
@@ -154,5 +154,5 @@ Alle über TCP gesendeten Bytes werden unmittelbar auf dem jeweiligen UART-TX-Pi
 
 ## License / Lizenz
 
-This project uses the `wificred.h` data structure from [PicoWifi](https://github.com) (Copyright © Christian Zietz) and is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+This project uses the `wificred.h` data structure from [PicoWifi](https://github.com/czietz/picowifi) (Copyright © Christian Zietz) and is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
 
