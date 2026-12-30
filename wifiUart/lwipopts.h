@@ -36,6 +36,8 @@
 
 #define TCP_MSS                     1460
 #define TCP_WND                     2048
+#define MEMP_NUM_TCP_PCB            10
+#define MEMP_NUM_TCP_PCB_LISTEN     6
 
 #endif
 
